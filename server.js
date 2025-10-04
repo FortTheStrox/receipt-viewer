@@ -93,9 +93,9 @@ app.delete('/api/items/:id', async (req, res) => {
   }
 });
 
-// Serve React app for all other routes (must be after API routes)
-app.get('(.*)', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+// Place this AFTER all other app.get(), app.post(), etc. definitions
+app.use((req, res, next) => {
+  res.status(404).send("Sorry, that route doesn't exist.");
 });
 
 app.listen(port, () => {
