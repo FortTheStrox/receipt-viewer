@@ -17,15 +17,17 @@ const port = process.env.PORT || 3001;
 
 // Database connection
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 6432,
-  database: process.env.DB_NAME || 'mydatabase',
-  user: process.env.DB_USER || 'user',
-  password: process.env.DB_PASSWORD || 'password'
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  database: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD
 });
 
-// Log database connection details (for debugging)
-console.log(`Connecting to database at ${process.env.DB_HOST}:${process.env.DB_PORT}`);
+// Log database connection details (only in development)
+if (process.env.NODE_ENV !== 'production') {
+  console.log(`Connecting to database at ${process.env.DB_HOST}:${process.env.DB_PORT}`);
+}
 
 app.use(cors());
 app.use(express.json());

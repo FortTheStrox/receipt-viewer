@@ -7,11 +7,11 @@ services:
     ports:
       - "3001:3001"  # Access the app at http://localhost:3001
     environment:
-      - DB_HOST=your-database-host  # Replace with your actual database service name or IP
+      - DB_HOST=YOUR_DATABASE_HOST  # Replace with your actual database service name or IP
       - DB_PORT=6432
-      - DB_NAME=mydatabase
-      - DB_USER=user
-      - DB_PASSWORD=password
+      - DB_NAME=YOUR_DATABASE_NAME
+      - DB_USER=YOUR_DB_USERNAME
+      - DB_PASSWORD=YOUR_DB_PASSWORD
       - PORT=3001
     depends_on:
       - your-database-service  # Replace with your actual database service name
@@ -21,26 +21,3 @@ services:
     # Note: Networks section is not required when services are in the same docker-compose file.
     # Docker Compose automatically creates a default network for all services, allowing them
     # to communicate using service names (e.g., DB_HOST=your-database-service)
-
-  # Example database service (if you don't have one already in your docker-compose)
-  # Remove or comment out this section if you already have a database service
-  # your-database-service:
-  #   image: postgres:15
-  #   container_name: postgres-db
-  #   ports:
-  #     - "6432:5432"
-  #   environment:
-  #     - POSTGRES_DB=mydatabase
-  #     - POSTGRES_USER=user
-  #     - POSTGRES_PASSWORD=password
-  #   volumes:
-  #     - postgres-data:/var/lib/postgresql/data
-
-# Networks section is optional when all services are in the same docker-compose file
-# Docker Compose creates a default network automatically
-# networks:
-#   app-network:
-#     driver: bridge
-
-# volumes:
-#   postgres-data:

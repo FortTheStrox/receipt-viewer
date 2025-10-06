@@ -37,11 +37,11 @@ cp .env.example .env
 
 4. Edit `.env` file with your database credentials:
 ```env
-DB_HOST=192.168.40.212
+DB_HOST=your-database-host
 DB_PORT=6432
 DB_NAME=mydatabase
-DB_USER=user
-DB_PASSWORD=password
+DB_USER=your-db-user
+DB_PASSWORD=your-db-password
 PORT=3001
 ```
 
@@ -51,7 +51,6 @@ The application uses different database connections for development and producti
 
 ### Development
 - Uses `.env` file
-- Default host: `192.168.40.212`
 - Configure your development database settings in `.env`
 
 ### Production
